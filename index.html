@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新加坡探索护照 · 世界名城日互动课堂</title>
+<style>
+:root{
+  --bg:#f3f8f5;
+  --card:#ffffff;
+  --ink:#1d3329;
+  --muted:#567064;
+  --red:#d62839;
+  --red-soft:#fdecee;
+  --green:#1d6f4e;
+  --green-dark:#145239;
+  --green-soft:#e6f5ee;
+  --gold:#d98a00;
+  --gold-soft:#fff6dd;
+  --orchid:#8c42b3;
+  --orchid-soft:#f6ecfc;
+  --blue:#1b6799;
+  --blue-soft:#e9f4fc;
+  --line:#cce0d5;
+  --shadow:0 4px 14px rgba(23,77,55,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(#cfe3d8 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font:17px/1.7 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+h1,h2,h3,.hand{
+  font-family:"Kaiti SC","STKaiti","KaiTi","Comic Sans MS",cursive,sans-serif;
+  font-weight:700;
+}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 64px}
+
+/* 顶部标题区 */
+header{
+  text-align:center;
+  background:linear-gradient(135deg,#fff 0%,#fff6f7 52%,#edf8f2 100%);
+  border:2px solid #f0cfd3;
+  border-radius:18px;
+  padding:14px 16px 12px;
+  box-shadow:var(--shadow);
+  margin-bottom:10px;
+}
+.title-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.flag-svg{width:46px;height:31px;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.14);flex:none}
+h1{font-size:clamp(30px,6.5vw,46px);margin:0;color:var(--red);letter-spacing:.06em;line-height:1.15}
+.sub{color:var(--muted);margin:4px 0 0;font-size:15px}
+.china-note{
+  display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;
+  background:var(--green-soft);color:var(--green-dark);font-size:14px;border:1px solid #bde0cf;
+}
+
+/* 顶部分步导航 */
+nav{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+nav button{
+  flex:1 0 auto;min-height:42px;padding:7px 11px;
+  border:2px dashed #adc8b9;background:#fff;color:var(--muted);
+  border-radius:12px;font:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:transform .12s,border-color .15s,background .15s;
+}
+nav button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+nav button.on{border-style:solid;border-color:var(--red);color:var(--red);background:var(--red-soft)}
+nav button.ok{border-style:solid;border-color:var(--green);color:var(--green-dark);background:var(--green-soft)}
+nav button.on.ok{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+nav button.ok::after{content:" ✓";color:var(--green)}
+nav button:disabled{opacity:.42;cursor:not-allowed;background:#f7faf8}
+
+/* 置顶探索护照收集栏 */
+.passport{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:10;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(6px);
+  border:2px dashed var(--red);
+  border-radius:16px;
+  padding:9px 12px 10px;
+  margin-bottom:14px;
+  box-shadow:0 6px 18px rgba(214,40,57,.09);
+}
+.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pass-title{font-family:"Kaiti SC","STKaiti","KaiTi","Comic Sans MS",cursive,sans-serif;font-size:20px;color:var(--red);font-weight:700}
+.pass-count{
+  font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;
+  background:var(--red-soft);color:var(--red);border:1px solid #f5bec4;
+}
+.pass-count.full{background:var(--green-soft);color:var(--green-dark);border-color:#9dd6b8}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.sl{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1.5px dashed #b9cec2;border-radius:999px;
+  padding:3px 10px;font-size:13px;color:#8aa095;background:#fafcfb;
+  transition:all .25s ease;
+}
+.sl.on{
+  border:2px solid var(--red);color:var(--red);background:var(--red-soft);
+  font-weight:700;box-shadow:0 2px 6px rgba(214,40,57,.14);
+  transform:rotate(-2deg);
+  animation:stampPop .42s cubic-bezier(.22,1.4,.36,1);
+}
+.sl.on:nth-child(even){
+  border-color:var(--green);color:var(--green-dark);background:var(--green-soft);
+  box-shadow:0 2px 6px rgba(29,111,78,.14);
+  transform:rotate(2deg);
+}
+.sl.on:nth-child(7){
+  border-color:var(--orchid);color:var(--orchid);background:var(--orchid-soft);
+}
+@keyframes stampPop{
+  0%{transform:scale(1.6) rotate(-10deg);opacity:.3}
+  70%{transform:scale(.94) rotate(2deg);opacity:1}
+  100%{transform:scale(1) rotate(-2deg);opacity:1}
+}
+
+/* 关卡容器 */
+.step{display:none;animation:fadeIn .28s ease}
+.step.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(25px,5vw,31px);margin:4px 0 6px;color:var(--green-dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-lvl{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;
+  background:var(--red);color:#fff;vertical-align:middle;
+}
+.story{
+  background:var(--green-soft);
+  border-left:5px solid var(--green);
+  padding:10px 14px;border-radius:0 12px 12px 0;
+  margin:8px 0 14px;color:#1b4533;
+}
+.story b{color:var(--red)}
+.card{
+  background:var(--card);border:2px solid var(--line);border-radius:16px;
+  padding:14px 16px;margin:12px 0;box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 8px;font-size:21px;color:var(--green-dark)}
+.tip-box{
+  border-left:4px solid var(--blue);background:var(--blue-soft);
+  color:#184f75;padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15px;
+}
+.key-box{
+  border-left:4px solid var(--gold);background:var(--gold-soft);
+  color:#6b4600;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0;
+}
+
+/* 按钮与提示 */
+button{font-family:inherit}
+.btn{
+  background:var(--red);color:#fff;border:0;border-radius:999px;
+  padding:11px 24px;font-size:16px;font-weight:700;cursor:pointer;
+  min-height:46px;box-shadow:0 3px 10px rgba(214,40,57,.22);
+  transition:transform .12s,background .15s;
+}
+.btn:hover:not(:disabled){background:#be1f2f;transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{background:#c5d4cc;color:#6c8076;box-shadow:none;cursor:not-allowed}
+.btn-green{background:var(--green);box-shadow:0 3px 10px rgba(29,111,78,.22)}
+.btn-green:hover:not(:disabled){background:var(--green-dark)}
+.btn-outline{
+  background:#fff;color:var(--green-dark);border:2px solid var(--green);
+  box-shadow:none;
+}
+.btn-outline:hover:not(:disabled){background:var(--green-soft)}
+
+.msg{min-height:30px;margin:10px 0 2px;font-weight:700;padding:0;border-radius:10px;font-size:16px}
+.msg.ok{color:var(--green-dark);background:var(--green-soft);padding:8px 12px;border:1.5px solid #9dd6b8}
+.msg.bad{color:#a81c29;background:var(--red-soft);padding:8px 12px;border:1.5px solid #f4b7be}
+.msg.tip{color:var(--blue);background:var(--blue-soft);padding:8px 12px;border:1.5px solid #b3d8f2}
+
+/* 插图横幅 */
+.illus-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;
+}
+@media(max-width:640px){.illus-row{grid-template-columns:1fr}}
+.illus-card{
+  background:#f8fcf9;border:1.5px dashed #b7d3c4;border-radius:14px;
+  padding:10px 12px;text-align:center;
+}
+.illus-card svg{max-width:100%;height:auto;display:block;margin:0 auto 4px}
+.illus-cap{font-size:14px;color:var(--muted);font-weight:700}
+
+/* 选择题 */
+.qblock{margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px dashed #dceae2}
+.qblock:last-of-type{border-bottom:0;margin-bottom:4px;padding-bottom:0}
+.qtitle{font-weight:700;margin:0 0 8px;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
+  border:2px solid #c7ddd1;background:#fbfdfc;color:var(--ink);
+  border-radius:12px;padding:10px 14px;font-size:16px;text-align:left;
+  cursor:pointer;transition:all .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--green-soft)}
+.opt .tag{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  background:#e4efe9;color:var(--green-dark);font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;
+}
+.opt.right{border-color:var(--green);background:var(--green-soft);color:var(--green-dark);font-weight:700;cursor:default}
+.opt.right .tag{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);color:#9f1b28}
+.opt.wrong .tag{background:var(--red);color:#fff}
+
+/* 多选卡片 */
+.multi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:560px){.multi-grid{grid-template-columns:1fr}}
+.mcard{
+  min-height:54px;border:2px dashed #adc9ba;border-radius:13px;
+  background:#fff;color:var(--ink);padding:10px 14px;text-align:left;
+  font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;
+  transition:all .15s;
+}
+.mcard:hover{border-color:var(--green)}
+.mcard.on{border:2px solid var(--blue);background:var(--blue-soft);color:#134c74;font-weight:700}
+.mcard.locked{border:2px solid var(--green);background:var(--green-soft);color:var(--green-dark);cursor:default}
+.mcard .chk{
+  width:24px;height:24px;border-radius:6px;border:2px solid #9ab9a8;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:14px;background:#fff;
+}
+.mcard.on .chk{border-color:var(--blue);background:var(--blue);color:#fff}
+.mcard.locked .chk{border-color:var(--green);background:var(--green);color:#fff}
+
+/* 连线配对 */
+.mt{display:grid;grid-template-columns:minmax(125px,.95fr) minmax(170px,1.45fr);gap:9px 12px;align-items:stretch}
+@media(max-width:540px){.mt{grid-template-columns:1fr 1.25fr;gap:8px}}
+.mt button{
+  min-height:52px;border:2px solid #c5dbd0;background:#fff;color:var(--ink);
+  border-radius:12px;padding:9px 11px;font-size:15px;line-height:1.45;
+  cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;
+  transition:all .15s;
+}
+.mt button:hover:not(.done){border-color:var(--gold);background:#fffdf6}
+.mt button.sel{border-color:var(--gold);background:var(--gold-soft);color:#754a00;font-weight:700;box-shadow:0 0 0 2px rgba(217,138,0,.22)}
+.mt button.done{border-color:var(--green);background:var(--green-soft);color:var(--green-dark);cursor:default;font-weight:700}
+.mt button.shake{border-color:var(--red);background:var(--red-soft)}
+.pair-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;
+  background:var(--green);color:#fff;flex:none;
+}
+
+/* 第5关 判断题卡片 */
+.rule-list{display:grid;gap:10px}
+.rule-item{
+  border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fcfefd;
+  transition:all .2s;
+}
+.rule-item.solved{border-color:#8fd0ae;background:var(--green-soft)}
+.rule-q{font-weight:700;margin-bottom:8px;font-size:16px}
+.rule-btns{display:flex;gap:10px;flex-wrap:wrap}
+.rbtn{
+  flex:1 1 130px;min-height:44px;border:2px solid #c4dbd0;background:#fff;
+  color:var(--ink);border-radius:11px;padding:8px 12px;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .15s;
+}
+.rbtn:hover:not(:disabled){border-color:var(--green);background:#f3fbf7}
+.rbtn.ok-btn{border-color:var(--green);background:var(--green);color:#fff}
+.rbtn.bad-btn{border-color:var(--red);background:var(--red-soft);color:#a61c29}
+.rule-note{margin-top:8px;font-size:14px;font-weight:700}
+
+/* 第6关 地标图鉴与连线 */
+.lm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:10px 0 14px}
+.lm-card{
+  border:2px solid var(--line);border-radius:14px;padding:10px 8px;
+  text-align:center;background:#fbfefd;
+}
+.lm-card svg{width:100%;max-width:128px;height:78px;display:block;margin:0 auto 4px}
+.lm-card b{display:block;font-size:15px;color:var(--green-dark)}
+.lm-card small{font-size:12px;color:var(--muted)}
+
+/* 第7关 手工活动 */
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{
+  flex:1 1 200px;min-height:46px;border:2px solid #b9d2c5;background:#fff;color:var(--ink);
+  border-radius:12px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;
+}
+.seg button.on{border-color:var(--orchid);background:var(--orchid-soft);color:var(--orchid)}
+.mat-bar{
+  display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;align-items:center;
+}
+.mat-pill{
+  padding:4px 11px;border-radius:999px;background:#f4eef8;color:#622c80;
+  font-size:14px;font-weight:700;border:1px solid #dcc5eb;
+}
+.craft-steps{display:grid;gap:8px}
+.cstep{
+  display:flex;align-items:flex-start;gap:10px;
+  border:2px dashed #c6d9cf;border-radius:13px;padding:10px 13px;
+  background:#fff;cursor:pointer;transition:all .15s;min-height:50px;
+}
+.cstep:hover{border-color:var(--orchid)}
+.cstep.checked{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+.cstep input[type="checkbox"]{width:22px;height:22px;margin-top:2px;accent-color:var(--green);cursor:pointer;flex:none}
+.cstep .stxt{font-size:16px}
+.cstep.checked .stxt{color:var(--green-dark);font-weight:700}
+
+/* 护照结业卡片 */
+.passport-book{
+  background:linear-gradient(180deg,#fff9f9 0%,#ffffff 100%);
+  border:3px solid var(--red);border-radius:18px;padding:16px;margin-top:14px;
+  box-shadow:0 8px 22px rgba(214,40,57,.1);
+}
+.passport-book h3{color:var(--red);margin-top:0;font-size:24px;display:flex;align-items:center;gap:8px}
+.form-row{display:grid;gap:10px;margin:10px 0}
+.field label{display:block;font-weight:700;margin-bottom:4px;font-size:15px;color:var(--green-dark)}
+input[type="text"],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:2px solid #bfd7ca;border-radius:11px;padding:9px 12px;
+}
+input[type="text"]:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(214,40,57,.12)}
+.quick-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qtag{
+  border:1.5px solid #c5dbd0;background:#f7fbf9;color:var(--green-dark);
+  border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;
+}
+.qtag:hover{border-color:var(--green);background:var(--green-soft)}
+.preview-box{
+  background:#f8fbf9;border:2px dashed #9fc5b1;border-radius:14px;
+  padding:12px 14px;margin-top:12px;font-size:15px;white-space:pre-wrap;line-height:1.65;
+}
+.action-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.footer-nav{text-align:center;margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <svg class="flag-svg" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-label="新加坡国旗">
+        <rect width="90" height="30" fill="#ef3340"/>
+        <rect y="30" width="90" height="30" fill="#ffffff"/>
+        <circle cx="23" cy="15" r="10.2" fill="#ffffff"/>
+        <circle cx="26.8" cy="15" r="9.4" fill="#ef3340"/>
+        <g fill="#ffffff">
+          <polygon points="35,7.2 35.7,9.2 37.8,9.2 36.1,10.4 36.8,12.4 35,11.2 33.2,12.4 33.9,10.4 32.2,9.2 34.3,9.2"/>
+          <polygon points="41.4,11.9 42.1,13.9 44.2,13.9 42.5,15.1 43.2,17.1 41.4,15.9 39.6,17.1 40.3,15.1 38.6,13.9 40.7,13.9"/>
+          <polygon points="28.6,11.9 29.3,13.9 31.4,13.9 29.7,15.1 30.4,17.1 28.6,15.9 26.8,17.1 27.5,15.1 25.8,13.9 27.9,13.9"/>
+          <polygon points="39,19.3 39.7,21.3 41.8,21.3 40.1,22.5 40.8,24.5 39,23.3 37.2,24.5 37.9,22.5 36.2,21.3 38.3,21.3"/>
+          <polygon points="31,19.3 31.7,21.3 33.8,21.3 32.1,22.5 32.8,24.5 31,23.3 29.2,24.5 29.9,22.5 28.2,21.3 30.3,21.3"/>
+        </g>
+      </svg>
+      <h1>新加坡探索护照</h1>
+    </div>
+    <p class="sub">世界名城日 · 四年级城市探险课堂（雷老师班）· 闯过 7 关集齐全部印章！</p>
+    <div class="china-note">🌏 中新友谊小贴士：中国江苏的「苏州工业园区」，就是中国和新加坡一起合作建设的哦！</div>
+  </header>
+
+  <nav id="nav" aria-label="探险关卡导航"></nav>
+
+  <div class="passport">
+    <div class="pass-head">
+      <span class="pass-title">🛂 我的探索护照</span>
+      <span class="pass-count" id="passCount">已集齐 0 / 7 枚印章</span>
+    </div>
+    <div class="slots" id="slots"></div>
+  </div>
+
+  <!-- 第1关：狮城在哪里 -->
+  <section class="step on" id="s0">
+    <h2><span class="badge-lvl">第 1 关</span> 狮城在哪里？</h2>
+    <div class="story">欢迎小小探险家！今天我们乘着纸飞机，飞向一座被称为<b>「狮城」</b>的奇妙城市国家——新加坡。先看看地图和标志雕像，再答对下面 3 道小问题，就能盖上第一枚印章！</div>
+    <div class="illus-row">
+      <div class="illus-card">
+        <svg viewBox="0 0 260 135" xmlns="http://www.w3.org/2000/svg" aria-label="马来半岛南端与新加坡位置示意图">
+          <rect width="260" height="135" rx="10" fill="#dff2fb"/>
+          <!-- 海浪线 -->
+          <path d="M18 115 Q30 110 42 115 T66 115 M175 28 Q187 23 199 28 T223 28" stroke="#9acbe6" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- 马来半岛 -->
+          <path d="M88 0 L132 0 C138 28 148 52 152 80 C140 94 125 97 115 92 C102 74 92 42 88 0 Z" fill="#88c999" stroke="#2d7a53" stroke-width="2"/>
+          <text x="116" y="45" text-anchor="middle" font-size="12" fill="#174931" font-weight="bold">马来半岛</text>
+          <!-- 苏门答腊/周边岛屿示意 -->
+          <path d="M18 76 C44 92 66 112 78 135 L18 135 Z" fill="#b4d9bc" stroke="#5b9c75" stroke-width="1.5"/>
+          <path d="M168 118 C192 112 222 115 246 130 L246 135 L162 135 Z" fill="#b4d9bc" stroke="#5b9c75" stroke-width="1.5"/>
+          <!-- 新加坡小红点 -->
+          <circle cx="136" cy="99" r="10" fill="#d62839" fill-opacity="0.22"/>
+          <circle cx="136" cy="99" r="5.5" fill="#d62839" stroke="#fff" stroke-width="2"/>
+          <line x1="142" y1="97" x2="176" y2="82" stroke="#d62839" stroke-width="2" stroke-dasharray="3,2"/>
+          <rect x="172" y="66" width="76" height="30" rx="8" fill="#fff" stroke="#d62839" stroke-width="1.8"/>
+          <text x="210" y="80" text-anchor="middle" font-size="12" fill="#d62839" font-weight="bold">新加坡</text>
+          <text x="210" y="92" text-anchor="middle" font-size="9.5" fill="#567064">东南亚·南端</text>
+        </svg>
+        <div class="illus-cap">📍 东南亚 · 马来半岛南端的城市国家</div>
+      </div>
+      <div class="illus-card">
+        <svg viewBox="0 0 260 135" xmlns="http://www.w3.org/2000/svg" aria-label="鱼尾狮简笔画">
+          <rect width="260" height="135" rx="10" fill="#eef8fc"/>
+          <!-- 水面 -->
+          <rect y="102" width="260" height="33" fill="#8fd0ec"/>
+          <path d="M10 112 Q28 106 46 112 T82 112 T118 112 T154 112 T190 112 T226 112" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+          <!-- 底座 -->
+          <rect x="58" y="92" width="60" height="14" rx="4" fill="#d8e3e8" stroke="#6c8794" stroke-width="2"/>
+          <!-- 鱼身与鱼尾 -->
+          <path d="M76 92 C66 76 72 58 88 52 C104 56 106 76 98 92 Z" fill="#ffffff" stroke="#4d6d7c" stroke-width="2"/>
+          <path d="M72 86 C56 88 48 78 52 68 C58 74 64 75 72 72" fill="#e6f2f7" stroke="#4d6d7c" stroke-width="2"/>
+          <!-- 鱼鳞纹 -->
+          <path d="M81 66 Q86 71 91 66 M78 76 Q85 81 92 76 M81 84 Q86 88 91 84" stroke="#89a8b8" stroke-width="1.5" fill="none"/>
+          <!-- 狮头鬃毛 -->
+          <circle cx="94" cy="40" r="18" fill="#fff7e0" stroke="#c88a28" stroke-width="2"/>
+          <circle cx="96" cy="40" r="12.5" fill="#ffffff" stroke="#4d6d7c" stroke-width="2"/>
+          <!-- 眼睛鼻子 -->
+          <circle cx="101" cy="37" r="2" fill="#2c3e50"/>
+          <path d="M104 42 Q108 42 108 45" stroke="#2c3e50" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <!-- 喷水弧线 -->
+          <path d="M109 43 Q155 32 188 104" stroke="#3aa7e0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M109 45 Q150 40 176 104" stroke="#9be0ff" stroke-width="2" fill="none" stroke-dasharray="4,3"/>
+          <circle cx="184" cy="102" r="5" fill="#ffffff" opacity=".85"/>
+          <circle cx="194" cy="104" r="3.5" fill="#ffffff" opacity=".85"/>
+          <text x="194" y="34" text-anchor="middle" font-size="12" fill="#1d6f4e" font-weight="bold">狮头 + 鱼身</text>
+          <text x="194" y="49" text-anchor="middle" font-size="10.5" fill="#567064">Singapura = 狮子之城</text>
+        </svg>
+        <div class="illus-cap">🦁 标志雕像：鱼尾狮（Merlion）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="qblock" id="q1_0"></div>
+      <div class="qblock" id="q1_1"></div>
+      <div class="qblock" id="q1_2"></div>
+      <div class="msg" id="r0">答对上面 3 题，就能拿到「狮城印章」哦！</div>
+    </div>
+  </section>
+
+  <!-- 第2关：花园城市 -->
+  <section class="step" id="s1">
+    <h2><span class="badge-lvl">第 2 关</span> 花园城市</h2>
+    <div class="story">走出机场，一路都是高大的绿树和绽放的鲜花！新加坡被称为<b>「花园城市」</b>。在著名的<b>滨海湾花园</b>里，还矗立着像科幻电影一样的高大<b>「超级树」</b>，快去认识它们和新加坡的国花吧！</div>
+    <div class="illus-row">
+      <div class="illus-card">
+        <svg viewBox="0 0 260 135" xmlns="http://www.w3.org/2000/svg" aria-label="滨海湾花园超级树简笔画">
+          <rect width="260" height="135" rx="10" fill="#e8f6ef"/>
+          <!-- 太阳 -->
+          <circle cx="222" cy="28" r="13" fill="#ffd24c"/>
+          <g stroke="#f0a800" stroke-width="2" stroke-linecap="round">
+            <line x1="222" y1="8" x2="222" y2="12"/><line x1="222" y1="44" x2="222" y2="48"/>
+            <line x1="202" y1="28" x2="206" y2="28"/><line x1="238" y1="28" x2="242" y2="28"/>
+          </g>
+          <!-- 雨滴 -->
+          <path d="M36 22 Q41 30 36 33 Q31 30 36 22 Z" fill="#46a8e0"/>
+          <path d="M52 34 Q57 42 52 45 Q47 42 52 34 Z" fill="#46a8e0"/>
+          <!-- 草地 -->
+          <rect y="114" width="260" height="21" fill="#63b57d"/>
+          <!-- 超级树主体（人造花瓶状网格） -->
+          <path d="M112 115 C115 88 117 65 92 48 L168 48 C143 65 145 88 148 115 Z" fill="#9c54b8" stroke="#642a7c" stroke-width="2"/>
+          <!-- 绿色植物缠绕 -->
+          <circle cx="118" cy="84" r="10" fill="#2d9364"/>
+          <circle cx="141" cy="78" r="11" fill="#3ab379"/>
+          <circle cx="129" cy="98" r="10" fill="#247a52"/>
+          <!-- 顶冠枝条 -->
+          <path d="M74 46 Q130 22 186 46 Q130 56 74 46 Z" fill="#b86fd4" stroke="#642a7c" stroke-width="2"/>
+          <!-- 太阳能板 -->
+          <rect x="108" y="34" width="44" height="10" rx="2" fill="#2563a6" stroke="#fff" stroke-width="1.2"/>
+          <line x1="122" y1="34" x2="122" y2="44" stroke="#9fd0ff" stroke-width="1"/>
+          <line x1="138" y1="34" x2="138" y2="44" stroke="#9fd0ff" stroke-width="1"/>
+          <text x="130" y="18" text-anchor="middle" font-size="11" fill="#1d6f4e" font-weight="bold">顶部：太阳能板 + 收集雨水</text>
+        </svg>
+        <div class="illus-cap">🌳 滨海湾花园 · 人造「超级树」</div>
+      </div>
+      <div class="illus-card">
+        <svg viewBox="0 0 260 135" xmlns="http://www.w3.org/2000/svg" aria-label="卓锦万代兰简笔画">
+          <rect width="260" height="135" rx="10" fill="#fcf3fc"/>
+          <!-- 花茎和叶子 -->
+          <path d="M130 82 L130 128" stroke="#2d8a5b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M130 112 Q105 98 92 110 Q110 122 130 116" fill="#41a872"/>
+          <path d="M130 108 Q156 94 168 106 Q150 118 130 112" fill="#41a872"/>
+          <!-- 五片淡紫粉花瓣 -->
+          <ellipse cx="130" cy="36" rx="14" ry="20" fill="#f3b6e8" stroke="#b95cb0" stroke-width="2"/>
+          <ellipse cx="98" cy="56" rx="18" ry="13" transform="rotate(-22 98 56)" fill="#f3b6e8" stroke="#b95cb0" stroke-width="2"/>
+          <ellipse cx="162" cy="56" rx="18" ry="13" transform="rotate(22 162 56)" fill="#f3b6e8" stroke="#b95cb0" stroke-width="2"/>
+          <ellipse cx="108" cy="84" rx="14" ry="18" transform="rotate(28 108 84)" fill="#ebb0e1" stroke="#b95cb0" stroke-width="2"/>
+          <ellipse cx="152" cy="84" rx="14" ry="18" transform="rotate(-28 152 84)" fill="#ebb0e1" stroke="#b95cb0" stroke-width="2"/>
+          <!-- 深紫色唇瓣与金黄花心 -->
+          <path d="M130 56 C144 62 146 84 130 92 C114 84 116 62 130 56 Z" fill="#9c2792" stroke="#6d1466" stroke-width="1.8"/>
+          <circle cx="130" cy="64" r="6.5" fill="#ffd23f"/>
+          <text x="130" y="13" text-anchor="middle" font-size="11.5" fill="#8c42b3" font-weight="bold">Vanda Miss Joaquim</text>
+        </svg>
+        <div class="illus-cap">🌺 国花：卓锦·万代兰（胡姬花）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="qblock" id="q2_0"></div>
+      <div class="qblock" id="q2_1"></div>
+      <div class="qblock">
+        <p class="qtitle">3. 给超级树“充能”！请选出超级树的 <b>2 个环保本领</b>（多选 2 项）：</p>
+        <div class="multi-grid" id="treeSkills"></div>
+        <div style="margin-top:10px"><button class="btn btn-green" id="checkTree">确认环保本领</button></div>
+      </div>
+      <div class="msg" id="r1">完成上面的问题和“超级树环保本领”多选，解锁「花园印章」！</div>
+    </div>
+  </section>
+
+  <!-- 第3关：四种官方语言 -->
+  <section class="step" id="s2">
+    <h2><span class="badge-lvl">第 3 关</span> 四种官方语言与多彩节日</h2>
+    <div class="story">走在新加坡街头，指示牌上常常同时写着好几种文字！因为新加坡是一个多元文化国家，有<b>四种官方语言</b>：<b>英语、华语（中文）、马来语、淡米尔语</b>。不同族群还会一起庆祝各自的传统节日呢！</div>
+
+    <div class="card">
+      <h3>① 问候语连一连</h3>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:15px">先点左边的一种官方语言，再点右边对应的问候语（也可以先点右边哦）。</p>
+      <div class="mt" id="mtLang"></div>
+      <div class="msg" id="r2a">完成 4 组问候语配对！</div>
+    </div>
+
+    <div class="card">
+      <h3>② 多彩节日连一连</h3>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:15px">把新加坡大家一起欢庆的 4 个重要节日，和它的文化特色连起来吧！</p>
+      <div class="mt" id="mtFest"></div>
+      <div class="msg" id="r2b">两组连线都完成，就能盖上「语言印章」啦！</div>
+    </div>
+  </section>
+
+  <!-- 第4关：小贩中心美食 -->
+  <section class="step" id="s3">
+    <h2><span class="badge-lvl">第 4 关</span> 小贩中心美食大点单</h2>
+    <div class="story">逛累啦，肚子咕咕叫！我们来到热闹的<b>小贩中心（Hawker Centre）</b>——这里是新加坡人最爱的美食广场，平价又好吃，还入选了人类非物质文化遗产名录呢！快来把 5 道招牌美食和它们的特点连起来吧！</div>
+
+    <div class="card">
+      <h3>🍽️ 美食与特点连一连</h3>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:15px">仔细读一读食材小线索，把左边的美食名字和右边的美味介绍配对起来！</p>
+      <div class="mt" id="mtFood"></div>
+      <div class="msg" id="r3">5 道招牌美食全部配对成功，就能赢得「美食印章」！</div>
+    </div>
+  </section>
+
+  <!-- 第5关：整洁有序的城市 -->
+  <section class="step" id="s4">
+    <h2><span class="badge-lvl">第 5 关</span> 文明小卫士大考验</h2>
+    <div class="story">哇，新加坡的街道怎么这么干净，地铁车厢里也干干净净、井然有序？原来大家都自觉遵守文明规则！请你当一回<b>「文明小卫士」</b>，判断下面 5 种做法在新加坡<b>可以</b>还是<b>不可以</b>。</div>
+
+    <div class="card">
+      <div class="rule-list" id="ruleList"></div>
+      <div class="msg" id="r4">5 道文明小考验全部判断正确，就能获得「文明印章」！</div>
+    </div>
+  </section>
+
+  <!-- 第6关：地标大搜索 -->
+  <section class="step" id="s5">
+    <h2><span class="badge-lvl">第 6 关</span> 地标大搜索</h2>
+    <div class="story">最后一站观光开始！新加坡虽然面积不大，却藏着超多世界闻名的有趣地标。先看一看 5 张手绘地标卡，完成配对，再帮远道而来的小游客规划一条 3 站打卡路线吧！</div>
+
+    <div class="card">
+      <h3>🗺️ 五大地标手绘卡</h3>
+      <div class="lm-grid">
+        <div class="lm-card">
+          <svg viewBox="0 0 130 80" xmlns="http://www.w3.org/2000/svg" aria-label="滨海湾金沙简笔画">
+            <rect width="130" height="80" rx="8" fill="#eaf5fc"/>
+            <rect y="68" width="130" height="12" fill="#8fd0ec"/>
+            <rect x="26" y="28" width="17" height="40" rx="2" fill="#46769b"/>
+            <rect x="56" y="28" width="17" height="40" rx="2" fill="#46769b"/>
+            <rect x="86" y="28" width="17" height="40" rx="2" fill="#46769b"/>
+            <path d="M16 24 Q66 18 118 22 L110 30 L20 30 Z" fill="#d62839"/>
+            <circle cx="34" cy="21" r="3" fill="#2d9364"/><circle cx="65" cy="19" r="3" fill="#2d9364"/><circle cx="95" cy="20" r="3" fill="#2d9364"/>
+          </svg>
+          <b>滨海湾金沙</b>
+          <small>船形空中花园</small>
+        </div>
+        <div class="lm-card">
+          <svg viewBox="0 0 130 80" xmlns="http://www.w3.org/2000/svg" aria-label="新加坡摩天观景轮简笔画">
+            <rect width="130" height="80" rx="8" fill="#fef6ea"/>
+            <line x1="65" y1="40" x2="48" y2="74" stroke="#5b7285" stroke-width="3"/>
+            <line x1="65" y1="40" x2="82" y2="74" stroke="#5b7285" stroke-width="3"/>
+            <circle cx="65" cy="38" r="26" fill="none" stroke="#d98a00" stroke-width="3"/>
+            <g stroke="#e0ad48" stroke-width="1.3">
+              <line x1="65" y1="12" x2="65" y2="64"/><line x1="39" y1="38" x2="91" y2="38"/>
+              <line x1="47" y1="20" x2="83" y2="56"/><line x1="83" y1="20" x2="47" y2="56"/>
+            </g>
+            <circle cx="65" cy="12" r="4" fill="#d62839"/><circle cx="91" cy="38" r="4" fill="#1d6f4e"/>
+            <circle cx="39" cy="38" r="4" fill="#1b6799"/><circle cx="65" cy="64" r="4" fill="#8c42b3"/>
+          </svg>
+          <b>摩天观景轮</b>
+          <small>高空看全景</small>
+        </div>
+        <div class="lm-card">
+          <svg viewBox="0 0 130 80" xmlns="http://www.w3.org/2000/svg" aria-label="圣淘沙简笔画">
+            <rect width="130" height="80" rx="8" fill="#e6f7ff"/>
+            <circle cx="104" cy="20" r="10" fill="#ffd24c"/>
+            <rect y="58" width="130" height="22" fill="#52b6e8"/>
+            <path d="M16 64 Q64 42 112 64 Z" fill="#f7d58b"/>
+            <path d="M52 56 Q56 36 62 28" stroke="#8a5a2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M62 28 Q45 20 38 30 M62 28 Q78 20 84 30 M62 28 Q58 14 70 16" stroke="#238a56" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <b>圣淘沙</b>
+          <small>阳光度假岛</small>
+        </div>
+        <div class="lm-card">
+          <svg viewBox="0 0 130 80" xmlns="http://www.w3.org/2000/svg" aria-label="樟宜机场星耀樟宜简笔画">
+            <rect width="130" height="80" rx="8" fill="#edf8f2"/>
+            <path d="M12 68 C16 20 114 20 118 68 Z" fill="#dff2fb" stroke="#4f97b8" stroke-width="2.5"/>
+            <path d="M65 24 L56 68 L74 68 Z" fill="#46b2e6"/>
+            <path d="M65 24 L61 68 L69 68 Z" fill="#a8e4ff"/>
+            <circle cx="34" cy="58" r="10" fill="#329c68"/><circle cx="96" cy="58" r="10" fill="#329c68"/>
+            <circle cx="46" cy="62" r="8" fill="#54ba84"/><circle cx="84" cy="62" r="8" fill="#54ba84"/>
+          </svg>
+          <b>樟宜机场</b>
+          <small>星耀樟宜瀑布</small>
+        </div>
+        <div class="lm-card">
+          <svg viewBox="0 0 130 80" xmlns="http://www.w3.org/2000/svg" aria-label="鱼尾狮公园简笔画">
+            <rect width="130" height="80" rx="8" fill="#eef8fc"/>
+            <rect y="62" width="130" height="18" fill="#77c6eb"/>
+            <rect x="26" y="54" width="32" height="10" rx="2" fill="#d5e2e8"/>
+            <path d="M35 54 C31 44 35 33 44 31 C52 34 53 45 49 54 Z" fill="#fff" stroke="#4f7080" stroke-width="1.8"/>
+            <circle cx="47" cy="24" r="9.5" fill="#fff4d6" stroke="#c88a28" stroke-width="1.5"/>
+            <circle cx="48" cy="24" r="6.5" fill="#fff" stroke="#4f7080" stroke-width="1.5"/>
+            <path d="M55 26 Q85 20 104 63" stroke="#2c9cd6" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <b>鱼尾狮公园</b>
+          <small>喷水雕像打卡</small>
+        </div>
+      </div>
+
+      <h3>① 地标特点连一连</h3>
+      <div class="mt" id="mtLand"></div>
+      <div class="msg" id="r5a">先把 5 个地标和它的亮点连起来吧！</div>
+    </div>
+
+    <div class="card" id="tourCard" hidden>
+      <h3>② 小小导游排行程（多选 3 个）</h3>
+      <p style="margin:0 0 10px">一位第一次来新加坡的小朋友说：“我最想看<b>机场里的室内大瀑布</b>，还想去<b>有沙滩和游乐场的度假岛</b>，最后去看看<b>三座塔楼顶上的船形空中花园</b>！” 请帮他选出要去的 <b>3 个地标</b>：</p>
+      <div class="multi-grid" id="tourPick"></div>
+      <div style="margin-top:10px"><button class="btn btn-green" id="checkTour">确认导游行程</button></div>
+      <div class="msg" id="r5b">选好 3 个地标，点按钮确认！</div>
+    </div>
+  </section>
+
+  <!-- 第7关：动手活动 + 我的新加坡探索护照总结 -->
+  <section class="step" id="s6">
+    <h2><span class="badge-lvl">第 7 关</span> 动手做纪念品 &amp; 护照结业</h2>
+    <div class="story">探险快结束啦！就像其他班级做立体雪花一样，我们也要亲手做一份<b>新加坡小手工</b>带回家。你可以选<b>「做一朵卓锦·万代兰」</b>，或者选<b>「画一棵滨海湾超级树」</b>。每完成一步就打个勾，全部勾完就能盖上最后一枚印章！</div>
+
+    <div class="card">
+      <h3>✂️ 选择你的新加坡手工</h3>
+      <div class="seg" id="craftSeg">
+        <button data-c="orchid" class="on">🌺 选项 A：做一朵「卓锦·万代兰」胡姬花</button>
+        <button data-c="tree">🌳 选项 B：画一棵「滨海湾超级树」</button>
+      </div>
+
+      <div id="craftBody"></div>
+      <div class="msg" id="r6">把上面的步骤全部勾选完成，就能盖上最后一枚「手工印章」啦！</div>
+    </div>
+
+    <div class="passport-book" id="passBook">
+      <h3>🏅 我的新加坡探索护照 · 结业页</h3>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:15px">写上你的名字和今天的收获，就能生成专属探索护照，并保存为 TXT 交给雷老师或留作纪念！</p>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="who">1. 小探险家姓名 / 班级小组</label>
+          <input type="text" id="who" maxlength="24" placeholder="例如：四(1)班 乐乐">
+        </div>
+        <div class="field">
+          <label for="favSpot">2. 我最想去的新加坡打卡地</label>
+          <select id="favSpot">
+            <option value="">—— 选一个你最心动的地点 ——</option>
+            <option>鱼尾狮公园（和喷水鱼尾狮拍照）</option>
+            <option>滨海湾花园（看神奇的超级树）</option>
+            <option>小贩中心（吃海南鸡饭、沙爹和咖椰吐司）</option>
+            <option>樟宜机场星耀樟宜（看室内大瀑布）</option>
+            <option>圣淘沙度假岛（玩沙滩和游乐场）</option>
+            <option>滨海湾金沙（看三座塔楼上的船形空中花园）</option>
+            <option>新加坡摩天观景轮（坐摩天轮看全城）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gainPick">3. 今天最让我惊喜的发现（选一句，也可以在下面自由补充）</label>
+          <select id="gainPick">
+            <option value="">—— 点这里快速选一句 ——</option>
+            <option>原来新加坡是一个位于东南亚的城市国家，因为“狮子之城”所以叫狮城！</option>
+            <option>滨海湾花园的超级树是人造的，还能收集太阳能和雨水，既美丽又环保！</option>
+            <option>新加坡有英语、华语、马来语、淡米尔语四种官方语言，不同文化和谐相处！</option>
+            <option>新加坡小贩中心有海南鸡饭、叻沙、沙爹、辣椒螃蟹等好多美味！</option>
+            <option>新加坡非常整洁有序，地铁里不能吃东西喝饮料，大家都很讲文明！</option>
+            <option>我亲手完成了新加坡主题小手工，还知道苏州工业园区是中新合作项目！</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gain">4. 我的探险收获（可以写下自己的心里话）</label>
+          <textarea id="gain" rows="3" placeholder="例如：今天认识了花园城市新加坡，我最喜欢……"></textarea>
+          <div class="quick-tags" id="quickTags">
+            <button type="button" class="qtag">+ 我想去看鱼尾狮</button>
+            <button type="button" class="qtag">+ 超级树太环保了</button>
+            <button type="button" class="qtag">+ 我最想吃海南鸡饭</button>
+            <button type="button" class="qtag">+ 我也要当文明小卫士</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-box" id="passPreview"></div>
+
+      <div class="action-bar">
+        <button class="btn" id="saveTxt">💾 保存我的护照为 TXT</button>
+        <button class="btn btn-outline" id="replayBtn">🔄 重新探险</button>
+        <span id="saveMsg" class="msg" style="margin:0"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-nav">
+    <button class="btn btn-outline" id="prevBtn" hidden>⬅️ 上一关</button>
+    <button class="btn" id="nextBtn" disabled>先完成本关，盖上印章</button>
+  </div>
+</div>
+
+<script>
+const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)];
+
+const LEVELS=[
+  {key:'lion',   nav:'狮城在哪', stamp:'🦁 狮城印章'},
+  {key:'garden', nav:'花园城市', stamp:'🌺 花园印章'},
+  {key:'lang',   nav:'四种语言', stamp:'🗣️ 语言印章'},
+  {key:'food',   nav:'小贩美食', stamp:'🍗 美食印章'},
+  {key:'civil',  nav:'文明卫士', stamp:'✨ 文明印章'},
+  {key:'land',   nav:'地标搜索', stamp:'🎡 地标印章'},
+  {key:'craft',  nav:'动手活动', stamp:'✂️ 手工印章'}
+];
+
+let cur=0;
+const done=LEVELS.map(()=>false);
+const record={
+  l1:{tries:0,ok:false,note:'未完成'},
+  l2:{tries:0,ok:false,note:'未完成'},
+  l3:{tries:0,ok:false,note:'未完成'},
+  l4:{tries:0,ok:false,note:'未完成'},
+  l5:{tries:0,ok:false,note:'未完成'},
+  l6:{tries:0,ok:false,note:'未完成'},
+  l7:{choice:'做一朵卓锦·万代兰',ok:false,note:'未完成'}
+};
+
+/* 渲染顶部护照印章栏 */
+Q('#slots').innerHTML=LEVELS.map(l=>`<span class="sl" id="sl_${l.key}">${l.stamp} · 待盖章</span>`).join('');
+
+function updatePassportBar(){
+  const count=done.filter(Boolean).length;
+  const badge=Q('#passCount');
+  badge.textContent=count===7?'🎉 已集齐全部 7 / 7 枚印章！':`已集齐 ${count} / 7 枚印章`;
+  badge.classList.toggle('full',count===7);
+  renderPreview();
+}
+
+function unlockStamp(idx){
+  if(!done[idx]){
+    done[idx]=true;
+    const el=Q('#sl_'+LEVELS[idx].key);
+    el.classList.add('on');
+    el.textContent=LEVELS[idx].stamp+' ✓';
+  }
+  renderNav();
+  updatePassportBar();
+}
+
+function renderNav(){
+  Q('#nav').innerHTML=LEVELS.map((l,i)=>
+    `<button data-i="${i}" class="${i===cur?'on':''} ${done[i]?'ok':''}" ${i>0&&!done[i-1]?'disabled':''}>${i+1} ${l.nav}</button>`
+  ).join('');
+  QA('#nav button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+
+  const prev=Q('#prevBtn'),next=Q('#nextBtn');
+  prev.hidden=(cur===0);
+  if(cur===6){
+    next.hidden=true;
+  }else{
+    next.hidden=false;
+    next.disabled=!done[cur];
+    next.textContent=done[cur]?`前往第 ${cur+2} 关：${LEVELS[cur+1].nav} ➡️`:'先完成本关，盖上印章';
+  }
+}
+
+function go(i){
+  cur=i;
+  QA('.step').forEach((s,j)=>s.classList.toggle('on',j===i));
+  renderNav();
+  renderPreview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+Q('#prevBtn').onclick=()=>cur>0&&go(cur-1);
+Q('#nextBtn').onclick=()=>cur<6&&done[cur]&&go(cur+1);
+
+function say(id,html,cls){
+  const el=Q(id);
+  el.className='msg'+(cls?' '+cls:'');
+  el.innerHTML=html;
+}
+
+/* 通用单选题渲染 */
+function makeChoice(elId,title,options,onSolved,onWrong){
+  const host=Q('#'+elId);
+  const tags=['A','B','C','D'];
+  let solved=false;
+  host.innerHTML=`<p class="qtitle">${title}</p><div class="opts">${
+    options.map((o,i)=>`<button class="opt" data-i="${i}"><span class="tag">${tags[i]}</span><span>${o.t}</span></button>`).join('')
+  }</div><div class="msg" style="min-height:0;margin-top:6px"></div>`;
+  const fb=host.querySelector('.msg');
+  const btns=[...host.querySelectorAll('.opt')];
+  btns.forEach(b=>b.onclick=()=>{
+    if(solved)return;
+    const o=options[+b.dataset.i];
+    if(o.ok){
+      solved=true;
+      btns.forEach(x=>{x.disabled=true;x.classList.remove('wrong')});
+      b.classList.add('right');
+      fb.className='msg ok';fb.innerHTML='✅ '+o.fb;
+      onSolved();
+    }else{
+      b.classList.add('wrong');
+      fb.className='msg bad';fb.innerHTML='💡 '+o.fb;
+      if(onWrong)onWrong();
+    }
+  });
+}
+
+/* 通用连线配对（左右哪边先点都可以，自动编号锁定） */
+function makeMatch(containerId,pairs,rightOrder,msgId,wrongMsg,onComplete,onWrong){
+  const host=Q('#'+containerId);
+  const nums=['①','②','③','④','⑤'];
+  let selL=null,selR=null,matched=0,busy=false;
+  host.innerHTML=pairs.map((p,i)=>
+    `<button data-l="${i}"><span>${p[0]}</span></button><button data-r="${rightOrder[i]}"><span>${pairs[rightOrder[i]][1]}</span></button>`
+  ).join('');
+  const all=[...host.querySelectorAll('button')];
+  const clearSel=()=>all.forEach(b=>b.classList.remove('sel','shake'));
+
+  function tryCheck(){
+    if(selL===null||selR===null)return;
+    const bL=host.querySelector(`[data-l="${selL}"]`);
+    const bR=host.querySelector(`[data-r="${selR}"]`);
+    if(selL===selR){
+      const tag=`<span class="pair-num">${nums[matched]}</span>`;
+      bL.classList.remove('sel');bL.classList.add('done');bL.insertAdjacentHTML('afterbegin',tag);
+      bR.classList.remove('sel');bR.classList.add('done');bR.insertAdjacentHTML('afterbegin',tag);
+      selL=null;selR=null;
+      matched++;
+      if(matched===pairs.length){
+        onComplete();
+      }else{
+        say(msgId,`👍 连对第 ${matched} 组啦！继续连剩下的吧。`,'ok');
+      }
+    }else{
+      busy=true;
+      bL.classList.add('shake');bR.classList.add('shake');
+      say(msgId,'💡 '+wrongMsg,'bad');
+      if(onWrong)onWrong();
+      setTimeout(()=>{clearSel();selL=null;selR=null;busy=false},450);
+    }
+  }
+
+  all.forEach(b=>b.onclick=()=>{
+    if(busy||b.classList.contains('done'))return;
+    if(b.dataset.l!==undefined){
+      host.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel','shake'));
+      b.classList.add('sel');
+      selL=+b.dataset.l;
+    }else{
+      host.querySelectorAll('[data-r]').forEach(x=>x.classList.remove('sel','shake'));
+      b.classList.add('sel');
+      selR=+b.dataset.r;
+    }
+    tryCheck();
+  });
+}
+
+/* ==================== 第 1 关：狮城在哪里 ==================== */
+let l1Done=0;
+function checkL1(){
+  l1Done++;
+  if(l1Done===3){
+    record.l1.ok=true;
+    record.l1.note=record.l1.tries===0?'3 题全对（一次通过）':`3 题全对（重试 ${record.l1.tries} 次）`;
+    say('#r0','🎉 太棒了！你已经找到狮城、读懂了“Singapura”，也认识了鱼尾狮！已盖上「🦁 狮城印章」！','ok');
+    unlockStamp(0);
+  }
+}
+makeChoice('q1_0','1. 新加坡在世界地图的哪里？',[
+  {t:'欧洲北部，靠近北冰洋',ok:false,fb:'再看看上面的小地图呀，新加坡在热带，离中国南方不远呢！'},
+  {t:'东南亚，马来半岛南端，是一个城市国家',ok:true,fb:'答对了！新加坡在东南亚、马来半岛南端，整座岛就是一座繁华的城市国家！'},
+  {t:'非洲南部的大草原上',ok:false,fb:'不对哦，快抬头看看“马来半岛”南边的小红点！'}
+],checkL1,()=>{record.l1.tries++});
+
+makeChoice('q1_1','2. 新加坡的英文名 “Singapore” 来自梵语 “Singapura”，它是什么意思？',[
+  {t:'蝴蝶之城',ok:false,fb:'不是蝴蝶哦，想想新加坡还有个响亮的别称叫“什么城”？'},
+  {t:'狮子之城',ok:true,fb:'答对了！“Singa”是狮子，“pura”是城市，所以新加坡又被称为“狮城”！'},
+  {t:'冰雪之城',ok:false,fb:'新加坡靠近赤道，一年四季都很温暖，不下雪哦，再猜猜看！'}
+],checkL1,()=>{record.l1.tries++});
+
+makeChoice('q1_2','3. 新加坡著名的标志雕像「鱼尾狮」，长什么样子？',[
+  {t:'鱼头狮身',ok:false,fb:'顺序反啦！再看一眼上面的鱼尾狮简笔画，头是什么动物？'},
+  {t:'狮头鱼身',ok:true,fb:'答对了！狮头代表“狮子之城”的传说，鱼身代表新加坡早年曾是一座小渔村。'},
+  {t:'龙角虎尾',ok:false,fb:'不对哦，从“鱼尾狮”三个字就能猜到它的模样啦！'}
+],checkL1,()=>{record.l1.tries++});
+
+/* ==================== 第 2 关：花园城市 ==================== */
+let l2Parts=[false,false,false];
+function checkL2(){
+  if(l2Parts.every(Boolean)){
+    record.l2.ok=true;
+    record.l2.note=record.l2.tries===0?'问答与多选全对（一次通过）':`全部完成（重试 ${record.l2.tries} 次）`;
+    say('#r1','🎉 花园城市探索完成！你认识了环保超级树和国花卓锦·万代兰，已盖上「🌺 花园印章」！','ok');
+    unlockStamp(1);
+  }
+}
+makeChoice('q2_0','1. 滨海湾花园里高大的「超级树」，其实是什么？',[
+  {t:'自然生长了一千年的古老大榕树',ok:false,fb:'它虽然身上爬满了植物，但其实不是自然长出来的古树哦，再看看！'},
+  {t:'人造的“大树”，能收集太阳能和雨水',ok:true,fb:'答对了！超级树是人造的垂直花园，既能长植物，又能收集太阳能发电和收集雨水浇花！'},
+  {t:'用来发射宇宙飞船的高塔',ok:false,fb:'哈哈，它看起来很科幻，但它是环保花园建筑，不发射飞船哦！'}
+],()=>{l2Parts[0]=true;checkL2()},()=>{record.l2.tries++});
+
+makeChoice('q2_1','2. 新加坡的国花是下面哪一种花？',[
+  {t:'郁金香',ok:false,fb:'郁金香是荷兰很有名的花，再看看右边紫粉色的兰花卡片吧！'},
+  {t:'卓锦·万代兰（一种胡姬花/兰花）',ok:true,fb:'答对了！卓锦·万代兰（Vanda Miss Joaquim）是一种生命力顽强的胡姬花。'},
+  {t:'樱花',ok:false,fb:'樱花不是新加坡国花哦，提示：它是一种名字很特别的兰花！'}
+],()=>{l2Parts[1]=true;checkL2()},()=>{record.l2.tries++});
+
+const TREE_OPTS=[
+  {t:'☀️ 收集太阳能（用来夜间照明）',ok:true},
+  {t:'🌧️ 收集雨水（用来浇花和降温）',ok:true},
+  {t:'❄️ 制造大暴雪',ok:false},
+  {t:'🌋 喷出火山岩浆',ok:false}
+];
+Q('#treeSkills').innerHTML=TREE_OPTS.map((o,i)=>
+  `<button type="button" class="mcard" data-i="${i}"><span class="chk"></span><span>${o.t}</span></button>`
+).join('');
+QA('#treeSkills .mcard').forEach(b=>b.onclick=()=>{
+  if(l2Parts[2])return;
+  b.classList.toggle('on');
+  b.querySelector('.chk').textContent=b.classList.contains('on')?'✓':'';
+});
+Q('#checkTree').onclick=()=>{
+  if(l2Parts[2])return;
+  const picked=QA('#treeSkills .mcard.on').map(b=>+b.dataset.i);
+  if(picked.length!==2){
+    record.l2.tries++;
+    return say('#r1','💡 请正好选出 2 个环保本领，再点确认哦！','bad');
+  }
+  if(picked.every(i=>TREE_OPTS[i].ok)){
+    l2Parts[2]=true;
+    QA('#treeSkills .mcard.on').forEach(b=>b.classList.add('locked'));
+    Q('#checkTree').disabled=true;
+    say('#r1','✅ 超级树充能成功！它能收集太阳能和雨水，真是绿色黑科技！','ok');
+    checkL2();
+  }else{
+    record.l2.tries++;
+    say('#r1','💡 选错了一个哦！想想太阳和下雨天，超级树能收集什么？','bad');
+  }
+};
+
+/* ==================== 第 3 关：四种官方语言 ==================== */
+let l3Parts=[false,false];
+function checkL3(){
+  if(l3Parts[0]&&l3Parts[1]){
+    record.l3.ok=true;
+    record.l3.note=record.l3.tries===0?'问候语与节日配对全对（一次通过）':`两组配对完成（重试 ${record.l3.tries} 次）`;
+    say('#r2b','🎉 厉害！你学会了四种官方语言的问候，还认识了多元文化节日，已盖上「🗣️ 语言印章」！','ok');
+    unlockStamp(2);
+  }
+}
+makeMatch('mtLang',[
+  ['🇨🇳 华语（中文）','你好！'],
+  ['🔤 英语','Hello!'],
+  ['🌿 马来语','Selamat pagi!（早安）'],
+  ['🪷 淡米尔语','வணக்கம் (Vanakkam，你好)']
+],[2,0,3,1],'#r2a','不太对哦，仔细看看文字的样子和括号里的提示！',()=>{
+  l3Parts[0]=true;
+  say('#r2a','✅ 四种官方语言问候语全部连对！再去完成下面的节日连线吧！','ok');
+  checkL3();
+},()=>{record.l3.tries++});
+
+makeMatch('mtFest',[
+  ['🏮 春节','华人传统新年，舞狮、拜年、吃团圆饭'],
+  ['🌙 开斋节','马来族重要节日，穿新衣、走亲访友、分享美食'],
+  ['🪔 屠妖节（Deepavali）','印度族“万灯节”，点亮油灯，象征光明战胜黑暗'],
+  ['🎄 圣诞节','全城张灯结彩，乌节路亮起绚丽灯饰']
+],[1,3,0,2],'#r2b','再想一想：油灯对应“万灯节”，舞狮对应哪个节日呢？',()=>{
+  l3Parts[1]=true;
+  say('#r2b','✅ 四个节日全部连对！','ok');
+  checkL3();
+},()=>{record.l3.tries++});
+
+/* ==================== 第 4 关：小贩中心美食 ==================== */
+makeMatch('mtFood',[
+  ['🍗 海南鸡饭','嫩滑白切鸡配上香喷喷的鸡汤米饭，超人气的国民美食'],
+  ['🍜 叻沙（Laksa）','浓郁椰浆和香料熬制的微辣汤底，配粗米粉和鲜虾'],
+  ['🍢 沙爹（Satay）','炭火烤得焦香的腌肉串，蘸上香甜浓郁的花生酱'],
+  ['🦀 辣椒螃蟹','大螃蟹裹满酸甜微辣的浓郁酱汁，常配小馒头蘸着吃'],
+  ['🍞 咖椰吐司','烤酥的面包片夹着香甜椰浆鸡蛋酱和黄油，经典早餐']
+],[3,0,4,1,2],'#r3','再读读右边描述里的食材关键词（比如鸡肉、螃蟹、面包、烤串、米粉）哦！',()=>{
+  record.l4.ok=true;
+  record.l4.note=record.l4.tries===0?'5 道小贩中心美食一次全部配对成功':`5 道美食配对完成（重试 ${record.l4.tries} 次）`;
+  say('#r3','🎉 哇，太香啦！5 道小贩中心招牌美食全部点单成功，已盖上「🍗 美食印章」！','ok');
+  unlockStamp(3);
+},()=>{record.l4.tries++});
+
+/* ==================== 第 5 关：文明小卫士 ==================== */
+const RULES=[
+  {q:'1. 在滨海湾公园散步时，把果皮装进小袋子，找到垃圾桶再扔掉。',ok:true,
+   good:'做得太棒了！新加坡禁止在公共场所乱扔垃圾，随手把垃圾放进垃圾桶，一起保护花园城市。',
+   bad:'把果皮放进垃圾桶可是大大的好习惯呀，再想想！'},
+  {q:'2. 坐新加坡地铁（MRT）有点渴了，在车厢里直接喝果汁、吃饼干。',ok:false,
+   good:'判断正确！新加坡地铁站台和车厢内不能吃东西和喝饮料，这样车厢才干净、不滑脚。',
+   bad:'小心哦！新加坡地铁（MRT）车厢里是禁止吃东西、喝饮料的，出站后再吃吧！'},
+  {q:'3. 在新加坡普通街头小卖部买一大盒普通口香糖，边走边吹泡泡。',ok:false,
+   good:'判断正确！新加坡对口香糖的销售和进口有严格限制，这样可以减少口香糖黏在地面和地铁门上的麻烦。',
+   bad:'不对哦！新加坡限制普通口香糖的销售和进口，普通商店是买不到的。'},
+  {q:'4. 在小贩中心吃完海南鸡饭后，主动把餐盘和碗筷端到回收处放好。',ok:true,
+   good:'文明小卫士！在新加坡小贩中心，吃完主动归还餐盘是大家共同遵守的好习惯。',
+   bad:'吃完饭主动归还餐盘能让下一位食客坐得干干净净，这是值得点赞的做法哦！'},
+  {q:'5. 坐公交车和地铁时，先下后上，乖乖排队不推挤。',ok:true,
+   good:'完全正确！有序排队、礼让他人，整座城市就会更安全、更温暖。',
+   bad:'先下后上、文明排队是每个小探险家都应该做到的好习惯呀！'}
+];
+let l5Solved=0;
+Q('#ruleList').innerHTML=RULES.map((r,i)=>`
+  <div class="rule-item" id="ri_${i}">
+    <div class="rule-q">${r.q}</div>
+    <div class="rule-btns">
+      <button type="button" class="rbtn" data-i="${i}" data-v="1">✅ 可以这样做</button>
+      <button type="button" class="rbtn" data-i="${i}" data-v="0">❌ 不可以哦</button>
+    </div>
+    <div class="rule-note" id="rn_${i}"></div>
+  </div>
+`).join('');
+QA('.rbtn').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,v=b.dataset.v==='1';
+  const box=Q('#ri_'+i),note=Q('#rn_'+i);
+  if(box.classList.contains('solved'))return;
+  const r=RULES[i];
+  if(v===r.ok){
+    box.classList.add('solved');
+    box.querySelectorAll('.rbtn').forEach(x=>{x.disabled=true;x.classList.remove('bad-btn')});
+    b.classList.add('ok-btn');
+    note.style.color='var(--green-dark)';
+    note.textContent='🌟 '+r.good;
+    l5Solved++;
+    if(l5Solved===RULES.length){
+      record.l5.ok=true;
+      record.l5.note=record.l5.tries===0?'5 题文明判断一次全对':`5 题文明判断完成（重试 ${record.l5.tries} 次）`;
+      say('#r4','🎉 恭喜你通过文明小卫士大考验！已盖上「✨ 文明印章」！','ok');
+      unlockStamp(4);
+    }else{
+      say('#r4',`已完成 ${l5Solved} / 5 题，继续加油！`,'tip');
+    }
+  }else{
+    record.l5.tries++;
+    b.classList.add('bad-btn');
+    note.style.color='#a61c29';
+    note.textContent='💡 '+r.bad;
+  }
+});
+
+/* ==================== 第 6 关：地标大搜索 ==================== */
+let l6Parts=[false,false];
+function checkL6(){
+  if(l6Parts[0]&&l6Parts[1]){
+    record.l6.ok=true;
+    record.l6.note=record.l6.tries===0?'地标连线与导游行程一次全对':`地标连线与行程完成（重试 ${record.l6.tries} 次）`;
+    say('#r5b','🎉 小小导游太专业啦！5 大地标全部掌握，已盖上「🎡 地标印章」！','ok');
+    unlockStamp(5);
+  }
+}
+makeMatch('mtLand',[
+  ['🚢 滨海湾金沙','三座塔楼顶上托着船形空中花园'],
+  ['🎡 新加坡摩天观景轮','坐进巨型摩天轮，高空俯瞰海湾美景'],
+  ['🏝️ 圣淘沙','有阳光沙滩和游乐场的快乐度假岛'],
+  ['💧 樟宜机场（星耀樟宜）','机场里藏着壮观的室内大瀑布'],
+  ['🦁 鱼尾狮公园','和喷水的狮头鱼身雕像合照打卡']
+],[2,4,0,1,3],'#r5a','可以抬头看看上面的 5 张手绘地标小卡片找线索哦！',()=>{
+  l6Parts[0]=true;
+  say('#r5a','✅ 5 大地标配对成功！下方已解锁「小小导游排行程」任务！','ok');
+  Q('#tourCard').hidden=false;
+  checkL6();
+},()=>{record.l6.tries++});
+
+const TOUR_OPTS=[
+  {t:'💧 樟宜机场（星耀樟宜）',ok:true},
+  {t:'🏝️ 圣淘沙',ok:true},
+  {t:'🚢 滨海湾金沙',ok:true},
+  {t:'🎡 新加坡摩天观景轮',ok:false},
+  {t:'🦁 鱼尾狮公园',ok:false}
+];
+Q('#tourPick').innerHTML=TOUR_OPTS.map((o,i)=>
+  `<button type="button" class="mcard" data-i="${i}"><span class="chk"></span><span>${o.t}</span></button>`
+).join('');
+QA('#tourPick .mcard').forEach(b=>b.onclick=()=>{
+  if(l6Parts[1])return;
+  b.classList.toggle('on');
+  b.querySelector('.chk').textContent=b.classList.contains('on')?'✓':'';
+});
+Q('#checkTour').onclick=()=>{
+  if(l6Parts[1])return;
+  const picked=QA('#tourPick .mcard.on').map(b=>+b.dataset.i);
+  if(picked.length!==3){
+    record.l6.tries++;
+    return say('#r5b','💡 这位小朋友想去 3 个地方，请正好勾出 3 个地标哦！','bad');
+  }
+  if(picked.every(i=>TOUR_OPTS[i].ok)){
+    l6Parts[1]=true;
+    QA('#tourPick .mcard.on').forEach(b=>b.classList.add('locked'));
+    Q('#checkTour').disabled=true;
+    checkL6();
+  }else{
+    record.l6.tries++;
+    say('#r5b','💡 再读读小朋友的心愿：室内大瀑布、沙滩度假岛、船形空中花园，分别对应哪三个地标呢？','bad');
+  }
+};
+
+/* ==================== 第 7 关：动手活动 ==================== */
+const CRAFTS={
+  orchid:{
+    name:'做一朵「卓锦·万代兰」胡姬花',
+    mats:['彩纸（淡紫/粉色、深紫、黄色、绿色）','安全剪刀','胶水或双面胶','彩笔'],
+    svg:`<svg viewBox="0 0 360 92" xmlns="http://www.w3.org/2000/svg" aria-label="卓锦万代兰手工步骤示意图">
+      <rect width="360" height="92" rx="10" fill="#faf3fc"/>
+      <g transform="translate(18,12)">
+        <circle cx="30" cy="30" r="14" fill="#f3b6e8" stroke="#b95cb0" stroke-width="1.8"/>
+        <circle cx="48" cy="30" r="12" fill="#f3b6e8" stroke="#b95cb0" stroke-width="1.8"/>
+        <text x="38" y="64" text-anchor="middle" font-size="11" fill="#6b2d80">① 剪5片淡紫花瓣</text>
+      </g>
+      <text x="108" y="48" font-size="18" fill="#b95cb0">➔</text>
+      <g transform="translate(132,12)">
+        <ellipse cx="40" cy="28" rx="11" ry="15" fill="#9c2792"/>
+        <circle cx="40" cy="24" r="5" fill="#ffd23f"/>
+        <text x="40" y="64" text-anchor="middle" font-size="11" fill="#6b2d80">② 贴深紫花心与黄点</text>
+      </g>
+      <text x="226" y="48" font-size="18" fill="#b95cb0">➔</text>
+      <g transform="translate(250,8)">
+        <line x1="42" y1="38" x2="42" y2="62" stroke="#2d8a5b" stroke-width="3.5"/>
+        <circle cx="42" cy="18" r="9" fill="#f3b6e8"/><circle cx="30" cy="28" r="9" fill="#f3b6e8"/>
+        <circle cx="54" cy="28" r="9" fill="#f3b6e8"/><circle cx="35" cy="40" r="8" fill="#ebb0e1"/>
+        <circle cx="49" cy="40" r="8" fill="#ebb0e1"/><ellipse cx="42" cy="33" rx="6" ry="9" fill="#9c2792"/>
+        <circle cx="42" cy="29" r="3.5" fill="#ffd23f"/>
+        <text x="42" y="72" text-anchor="middle" font-size="11" fill="#1d6f4e" font-weight="bold">③ 加上绿茎完成！</text>
+      </g>
+    </svg>`,
+    steps:[
+      '准备材料：淡紫/粉色、深紫色、黄色、绿色彩纸，安全剪刀、胶水和彩笔。',
+      '在淡紫或粉色彩纸上，画出并剪下 5 片水滴形或椭圆形的花瓣（用剪刀注意安全哦）。',
+      '把 5 片花瓣排成星星的形状，底部轻轻重叠，用胶水粘在一起。',
+      '用深紫色彩纸剪出一片心形或小盾牌形“唇瓣”，粘在花朵正中间。',
+      '剪一小块黄色彩纸圆点贴在花心中央，用彩笔画上细细的花纹，让胡姬花更立体。',
+      '用绿色彩纸卷成细花茎、剪两片细长叶子粘在背面，一朵新加坡国花「卓锦·万代兰」就完成啦！'
+    ]
+  },
+  tree:{
+    name:'画一棵「滨海湾超级树」',
+    mats:['白色画纸','铅笔和橡皮','彩笔或油画棒'],
+    svg:`<svg viewBox="0 0 360 92" xmlns="http://www.w3.org/2000/svg" aria-label="画超级树步骤示意图">
+      <rect width="360" height="92" rx="10" fill="#eef8f3"/>
+      <g transform="translate(22,10)">
+        <path d="M28 56 C30 38 30 28 16 18 L54 18 C40 28 40 38 42 56 Z" fill="none" stroke="#642a7c" stroke-width="2"/>
+        <text x="35" y="70" text-anchor="middle" font-size="11" fill="#1d6f4e">① 画大花瓶树干</text>
+      </g>
+      <text x="108" y="48" font-size="18" fill="#1d6f4e">➔</text>
+      <g transform="translate(132,10)">
+        <path d="M28 56 C30 38 30 28 16 18 L54 18 C40 28 40 38 42 56 Z" fill="#b46fd1"/>
+        <circle cx="31" cy="36" r="7" fill="#2d9364"/><circle cx="42" cy="44" r="6" fill="#3ab379"/>
+        <rect x="24" y="11" width="22" height="6" fill="#2563a6"/>
+        <text x="35" y="70" text-anchor="middle" font-size="11" fill="#1d6f4e">② 添植物和太阳能板</text>
+      </g>
+      <text x="226" y="48" font-size="18" fill="#1d6f4e">➔</text>
+      <g transform="translate(250,10)">
+        <rect x="4" y="2" width="66" height="54" rx="6" fill="#1e2a4a"/>
+        <path d="M30 56 C32 38 32 28 18 18 L56 18 C42 28 42 38 44 56 Z" fill="#c97be8"/>
+        <circle cx="24" cy="14" r="2" fill="#ffd75e"/><circle cx="52" cy="12" r="2" fill="#ffd75e"/><circle cx="60" cy="24" r="1.8" fill="#8fd3ff"/>
+        <text x="37" y="70" text-anchor="middle" font-size="11" fill="#1d6f4e" font-weight="bold">③ 涂上闪亮灯光！</text>
+      </g>
+    </svg>`,
+    steps:[
+      '准备好画纸、铅笔、橡皮和彩笔，先在画纸中间画一个像大花瓶一样的“超级树”树干。',
+      '在树干顶部画出张开的伞状大树冠，像一把大大的彩色花伞。',
+      '在树干上画满绿色的藤蔓、热带树叶和盛开的小花，让它变成垂直大花园。',
+      '在树冠顶上画出蓝色的太阳能板和雨水收集槽，标出它的两个环保小秘密！',
+      '给超级树涂上紫色、粉色、绿色等鲜艳颜色，还可以画上夜空星星和炫酷灯光，完成作品！'
+    ]
+  }
+};
+
+let activeCraft='orchid';
+const craftChecked={orchid:CRAFTS.orchid.steps.map(()=>false),tree:CRAFTS.tree.steps.map(()=>false)};
+
+function renderCraft(){
+  const c=CRAFTS[activeCraft];
+  const st=craftChecked[activeCraft];
+  Q('#craftBody').innerHTML=`
+    <div class="illus-card" style="margin-bottom:10px">${c.svg}</div>
+    <div class="mat-bar"><b>🧰 材料清单：</b>${c.mats.map(m=>`<span class="mat-pill">${m}</span>`).join('')}</div>
+    <div class="craft-steps">
+      ${c.steps.map((s,i)=>`
+        <label class="cstep ${st[i]?'checked':''}" data-i="${i}">
+          <input type="checkbox" ${st[i]?'checked':''}>
+          <span class="stxt"><b>第 ${i+1} 步：</b>${s}</span>
+        </label>
+      `).join('')}
+    </div>
+  `;
+  QA('#craftBody .cstep input').forEach((inp,i)=>{
+    inp.onchange=()=>{
+      craftChecked[activeCraft][i]=inp.checked;
+      inp.closest('.cstep').classList.toggle('checked',inp.checked);
+      checkCraftComplete();
+    };
+  });
+  checkCraftComplete();
+}
+
+function checkCraftComplete(){
+  const st=craftChecked[activeCraft];
+  const count=st.filter(Boolean).length;
+  const doneList=Object.keys(CRAFTS).filter(k=>craftChecked[k].every(Boolean)).map(k=>CRAFTS[k].name);
+  if(doneList.length){
+    record.l7.ok=true;
+    record.l7.choice=doneList.join('、');
+    record.l7.note=`已完成：${doneList.join(' + ')}`;
+    say('#r6',`🎉 太棒啦！你完成了「${doneList.join('」和「')}」，最后一枚「✂️ 手工印章」已盖入护照！快在下面写下名字和收获，保存你的新加坡探索护照吧！`,'ok');
+    unlockStamp(6);
+  }else{
+    record.l7.choice=CRAFTS[activeCraft].name;
+    record.l7.note=`进行中：${CRAFTS[activeCraft].name}（已勾 ${count}/${st.length} 步）`;
+    say('#r6',`当前进度：已勾选 ${count} / ${st.length} 步，全部勾完就能盖上最后一枚印章！`,'tip');
+    renderPreview();
+  }
+}
+
+QA('#craftSeg button').forEach(b=>b.onclick=()=>{
+  QA('#craftSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  activeCraft=b.dataset.c;
+  renderCraft();
+});
+renderCraft();
+
+/* ==================== 结尾：新加坡探索护照总结与 TXT 保存 ==================== */
+QA('#quickTags .qtag').forEach(b=>b.onclick=()=>{
+  const add=b.textContent.replace(/^\+\s*/,'');
+  const ta=Q('#gain');
+  ta.value=(ta.value.trim()?ta.value.trim()+'，':'')+add+'！';
+  renderPreview();
+});
+
+function buildPassportText(){
+  const who=Q('#who').value.trim()||'（未填写姓名）';
+  const fav=Q('#favSpot').value||'（尚未选择）';
+  const gPick=Q('#gainPick').value;
+  const gFree=Q('#gain').value.trim();
+  const stampsGot=LEVELS.filter((_,i)=>done[i]).map(l=>l.stamp);
+  const lines=[
+    '========================================',
+    '        🇸🇬 我的新加坡探索护照',
+    '   世界名城日 · 四年级城市探险课堂',
+    '========================================',
+    '小探险家：'+who,
+    '已获印章：'+stampsGot.length+' / 7 枚',
+    stampsGot.length?'印章清单：'+stampsGot.join('  '):'印章清单：（尚未盖章）',
+    '',
+    '【各关探险与答题情况】',
+    '第 1 关 狮城在哪里：'+record.l1.note,
+    '第 2 关 花园城市：'+record.l2.note,
+    '第 3 关 四种官方语言：'+record.l3.note,
+    '第 4 关 小贩中心美食：'+record.l4.note,
+    '第 5 关 文明小卫士：'+record.l5.note,
+    '第 6 关 地标大搜索：'+record.l6.note,
+    '第 7 关 动手活动：'+record.l7.note,
+    '',
+    '【我的新加坡心愿与收获】',
+    '最想去的地方：'+fav,
+    '最惊喜的发现：'+(gPick||'（未选）'),
+    '我的探险收获：'+(gFree||'（未填写）'),
+    '',
+    '【小知识备忘】',
+    '· 新加坡位于东南亚、马来半岛南端，意为“狮子之城”，标志是狮头鱼身的鱼尾狮。',
+    '· 国花是卓锦·万代兰，滨海湾花园的超级树能收集太阳能和雨水。',
+    '· 官方语言有英语、华语、马来语、淡米尔语；苏州工业园区是中新合作项目。'
+  ];
+  return lines.join('\r\n');
+}
+
+function renderPreview(){
+  const box=Q('#passPreview');
+  if(box)box.textContent=buildPassportText();
+}
+
+['who','favSpot','gainPick','gain'].forEach(id=>{
+  Q('#'+id).addEventListener('input',renderPreview);
+  Q('#'+id).addEventListener('change',renderPreview);
+});
+
+Q('#saveTxt').onclick=function(){
+  const txt=buildPassportText(),msg=Q('#saveMsg');
+  const who=Q('#who').value.trim().replace(/[\\/:*?"<>|]/g,'');
+  const fname=(who?who+'-':'')+'我的新加坡探索护照.txt';
+  try{
+    const blob=new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      if(a.parentNode)a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    },800);
+    msg.className='msg ok';
+    msg.textContent='✅ 已保存：'+fname;
+  }catch(e){
+    msg.className='msg bad';
+    msg.textContent='浏览器暂时无法直接下载，请换个浏览器再试。';
+  }
+};
+
+Q('#replayBtn').onclick=function(){
+  if(confirm('确定要重新开始新加坡探险吗？（当前印章记录会清空）')){
+    location.reload();
+  }
+};
+
+renderNav();
+updatePassportBar();
+</script>
+</body>
+</html>
